@@ -7,7 +7,7 @@
 *.dll
 *.so
 *.dylib
-jellyfin-autorefresh-new-releases
+jellyfin-autorefresh
 jellyfin-autorefresh-*.tar.gz
 jellyfin-autorefresh-*
 
