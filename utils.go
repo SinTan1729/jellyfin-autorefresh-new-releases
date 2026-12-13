@@ -47,7 +47,12 @@ func printLog(col color, level level, link *string, msg string, vars ...any) {
 		msg = fmt.Sprintf("%s%s%s", col, msg, none)
 	}
 	if link != nil {
-		fmt.Printf("%s\x1b]8;;%s\x07%s\x1b]8;;\x07\n", spaces, *link, msg)
+		label, text, found := strings.Cut(msg, ": ")
+		if found {
+			fmt.Printf("%s%s: \x1b]8;;%s\x07%s\x1b]8;;\x07\n", spaces, label, *link, text)
+		} else {
+			fmt.Printf("%s\x1b]8;;%s\x07%s\x1b]8;;\x07\n", spaces, *link, msg)
+		}
 	} else {
 		fmt.Printf("%s%s\n", spaces, msg)
 	}
